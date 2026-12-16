@@ -17,13 +17,13 @@
   <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
   <link rel="stylesheet" href="assets/fonts.css">
   <link rel="stylesheet" href="style.css?v=paths1">
-  <link rel="stylesheet" href="showcase.css">
+  <link rel="stylesheet" href="showcase.css?v=cortex1">
   <link rel="stylesheet" href="gallery.css?v=paths1">
   <script defer src="assets/surface.js"></script><script defer src="cortex.js"></script>
   <script defer src="examples.js?v=paths1"></script><script defer src="study.js"></script><script defer src="signals.js"></script><script defer src="assets/head.js"></script>
   <script defer src="rankings.js"></script>
   <script defer src="gallery.js?v=paths1"></script><script defer src="app.js?v=paths1"></script>
-  <script defer src="measurements.js"></script><script defer src="maps.js"></script><script defer src="lab.js"></script>
+  <script defer src="measurements.js"></script><script defer src="maps.js"></script><script defer src="assets/atlas-mesh.js?v=cortex1"></script><script defer src="assets/eeg-source.js?v=cortex1"></script><script defer src="atlas.js?v=cortex1"></script><script defer src="lab.js?v=cortex1"></script>
 </head>
 <body>
 <svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true"><defs>
@@ -75,7 +75,7 @@
   <div class="lab-intro">
    <p class="kicker">Neural translation</p>
    <h2>One stimulus, two signals</h2>
-   <p>Drag the maps together, then play the recording. Compare the measured response with a prediction from another modality.</p>
+   <p>Compare a recorded response with a prediction from another modality. Explore visual regions on the cortex or inspect the original signals.</p>
   </div>
   <div class="signal-lab" aria-busy="true">
    <div class="lab-top">
@@ -85,9 +85,19 @@
     </div>
     <button id="stimulus"><img id="signal-image" alt=""><span></span></button>
    </div>
+   <div id="atlas-bar" hidden>
+    <div id="atlas-kind"></div>
+    <div id="projection" class="choices" role="group" aria-label="Cortical projection"></div>
+   </div>
    <div id="surfaces">
     <figure><figcaption>Recorded target</figcaption><canvas id="recorded" tabindex="0" aria-label="Recorded response. Use arrow keys to rotate."></canvas></figure>
     <figure><figcaption>Generated target</figcaption><canvas id="generated" tabindex="0" aria-label="Generated response. Use arrow keys to rotate."></canvas></figure>
+   </div>
+   <div id="atlas-info" hidden>
+    <div id="regions" class="choices" role="group" aria-label="Highlight a visual region"></div>
+    <div id="roi-detail"><span id="roi-name"></span>
+     <div id="roi-means"><span>Recorded <strong id="roi-recorded"></strong></span><span>Generated <strong id="roi-generated"></strong></span></div>
+    </div>
    </div>
    <div class="lab-readouts">
     <div id="clock"><button id="playback" class="icon-btn" aria-label="Play signal"></button><div><strong id="moment"></strong><small id="moment-label"></small></div></div>
@@ -113,7 +123,10 @@
    <details><summary>How to read these signals</summary>
    <p>The source and target recordings come from different THINGS experiments with the same stimulus. The model uses the source recording to generate the target signal. All six stimuli are from the in-distribution split. Select any thumbnail to keep that stimulus fixed across all six directions.</p>
    <p>Default mode changes the example with the direction. Each EEG or MEG example was selected for low error on a fixed channel within the best quarter of cases by full-signal error. For fMRI we chose the lowest-error example in each direction. The other combinations show the saved predictions for those same six stimuli. Across the full dataset, correspondence with individual recorded responses remains weak.</p>
-   <p>The moving maps show preprocessed channel values on a standard head. Dots mark approximate sensor locations. Colors between sensors are interpolated. The maps do not localize activity to cortical areas. Both targets share a symmetric color scale fixed for each modality. Extreme values saturate in color only. The numeric readouts and line plots retain the original values.</p>
+   <p><b>EEG.</b> Each value on the cortex is a relative source estimate. The model uses averages of separately whitened trials. We approximate the inverse whitening with a fixed map averaged over four recording sessions, each calibrated on six training stimuli and apply the same map to both signals. We then use a fixed-orientation dSPM projection with an average reference, standard electrodes, a three-layer fsaverage head model and unit noise covariance. These maps show magnitudes in arbitrary units. They cannot establish individual source locations or statistical significance. The upper color limit is the 99.5th percentile over cortical vertices and time in the six recordings.</p>
+   <p><b>fMRI.</b> The <a href="https://doi.org/10.25452/figshare.plus.20492835.v2">THINGS voxel table</a> links each response to a location and visual region. The participant’s <a href="https://doi.org/10.25452/figshare.plus.20496702">cortical surface</a> uses the published pycortex nearest-voxel mapping. It samples 4,422 distinct voxels from the 6,036 in the original visual mask. Gray indicates cortex outside the sampled visual regions. Profiles and Grid show every voxel. This is one stimulus response, with no time axis.</p>
+   <p><b>Region readouts.</b> Select a label to compare the two hemispheres together. EEG reports mean magnitude across template vertices in a FreeSurfer visual label at the current time. Template vertices shared by several labels use the highest probability. fMRI averages the signed response across all voxels in the selected region, including those absent from the surface. Overlapping fMRI regions retain all their members in these averages. Where labels overlap, the first listed region supplies the default outline.</p>
+   <p><b>Signal views.</b> Both panels use the same scale within each view. Values beyond its limits saturate in color only. The original sensor maps interpolate preprocessed values between sensor positions. The plots and numeric readouts below the maps retain the saved model inputs and outputs.</p>
    <p id="geometry-note"></p>
    </details>
   </div>
