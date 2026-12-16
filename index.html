@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <link rel="canonical" href="https://neuroconflux.github.io/">
+  <meta property="og:url" content="https://neuroconflux.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="NeuroConflux · Any-to-Any Brain Translation">
+  <meta property="og:description" content="Explore six translations between EEG, MEG and fMRI. Compare recorded signals with predictions, then explore image and text decoding.">
+  <meta property="og:image" content="https://neuroconflux.github.io/preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#ffffff">
+  <title>NeuroConflux · Any-to-Any Brain Translation</title>
+  <meta name="description" content="Explore how one model translates between EEG, MEG, fMRI, images, and text. Compare reconstructions, inspect neural signals, and experiment with joint image and text inputs.">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="showcase.css">
+  <link rel="stylesheet" href="gallery.css">
+  <script defer src="assets/surface.js"></script><script defer src="cortex.js"></script>
+  <script defer src="examples.js"></script><script defer src="study.js"></script><script defer src="signals.js"></script><script defer src="assets/head.js"></script>
+  <script defer src="rankings.js"></script>
+  <script defer src="gallery.js"></script><script defer src="app.js"></script>
+  <script defer src="measurements.js"></script><script defer src="maps.js"></script><script defer src="lab.js"></script>
+</head>
+<body>
+<svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true"><defs>
+<symbol id="file" viewBox="0 0 24 24"><path d="M6 3H14L19 8V21H5V3Z M13 3V9H19 M9 13H15 M9 17H14"/></symbol>
+<symbol id="layers" viewBox="0 0 24 24"><path d="M2 7L12 2L22 7L12 12Z M2 12L12 17L22 12 M2 17L12 22L22 17"/></symbol>
+<symbol id="quote" viewBox="0 0 24 24"><path d="M4 5H10V12C10 16 8 18 5 19 M4 5V12H10 M14 5H20V12C20 16 18 18 15 19 M14 5V12H20"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M7 4L20 12L7 20Z" fill="currentColor"/></symbol>
+<symbol id="rotate" viewBox="0 0 24 24"><path d="M4 10Q2 11 2 13C2 19 22 19 22 13Q22 11 20 10 M2 9L4 10L4 13"/><circle cx="12" cy="10" r="6"/></symbol>
+<symbol id="copy-icon" viewBox="0 0 24 24"><path d="M15 8V4H4V15H8 M9 9H20V20H9Z"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M5 5L19 19M19 5L5 19"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4H10 M14 4H20V10 M20 14V20H14 M10 20H4V14"/></symbol>
+</defs></svg>
+<a class="skip" href="#method">Skip to research</a>
+<header><div class="topbar">
+  <a href="#overview" class="brand"><img src="assets/logo.svg" width="42" height="42" alt="">NeuroConflux</a>
+  <nav id="nav" aria-label="Page sections">
+    <a href="#overview" aria-current="location">Overview</a><a href="#translation">Translation</a><a href="#method">Method</a><a href="#decoding">Decoding</a><a href="#fusion">Fusion</a><a href="#results">Results</a>
+  </nav>
+  <div class="navright">
+  <a class="pill cite" href="#resources"><svg class="icon"><use href="#layers"/></svg>Resources</a>
+  <button class="menu" aria-label="Show sections" aria-expanded="false" aria-controls="nav"><svg class="icon" viewBox="0 0 24 24"><path d="M3 6H21 M3 12H21 M3 18H21"/></svg></button>
+  </div>
+</div></header>
+<main>
+<section id="overview" class="hero">
+  <div class="hero-copy">
+    <h1>NeuroConflux</h1>
+    <p class="title">Any-to-Any Translation across Brain Measurement Modalities</p>
+    <p class="subtitle">One model connects EEG, MEG, fMRI, images, and text through a shared latent space.</p>
+    <div class="actions">
+      <a class="pill primary" href="#translation"><svg class="icon play"><use href="#play"/></svg>Explore demo</a>
+      <a class="pill" href="#method"><svg class="icon"><use href="#layers"/></svg>Method</a>
+      <a class="pill" href="#decoding"><svg class="icon"><use href="#expand"/></svg>Gallery</a>
+    </div>
+  </div>
+  <div class="universe">
+    <svg id="streams" aria-hidden="true" viewBox="0 0 1100 420" preserveAspectRatio="none"></svg>
+    <canvas id="cortex" tabindex="0" aria-label="Illustrative cortical surface. Drag or use arrow keys to rotate. Home resets the view."></canvas>
+    <button class="port eeg" data-port="EEG"><span>EEG</span><i><svg viewBox="0 0 36 36"><path d="M2 18H8L12 10L17 29L22 5L27 23L30 18H34"/></svg></i></button>
+    <button class="port meg" data-port="MEG"><span>MEG</span><i><svg viewBox="0 0 36 36"><ellipse cx="18" cy="18" rx="6" ry="15" transform="rotate(42 18 18)"/><ellipse cx="18" cy="18" rx="6" ry="15" transform="rotate(-42 18 18)"/><circle cx="18" cy="18" r="1.7" fill="currentColor"/></svg></i></button>
+    <button class="port fmri" data-port="fMRI"><span>fMRI</span><i><svg viewBox="0 0 36 36"><path d="M18 7C15 2 9 4 9 9Q4 10 5 16C1 20 4 26 8 26C9 33 16 34 18 29ZM18 7C21 2 27 4 27 9Q32 10 31 16C35 20 32 26 28 26C27 33 20 34 18 29Z M9 9Q11 10 11 13 M5 16Q8 15 10 18 M8 26Q8 22 12 22 M27 9Q25 10 25 13 M31 16Q28 15 26 18 M28 26Q28 22 24 22 M18 14L14 17 M18 20L22 17"/></svg></i></button>
+    <button class="port image" data-port="Image"><i><svg viewBox="0 0 36 36"><rect x="4" y="6" width="28" height="24" rx="4"/><circle cx="12" cy="13" r="2.8"/><path d="M5 26L12 19L16 23L24 15L32 23"/></svg></i><span>Image</span></button>
+    <button class="port text" data-port="Text"><i><svg viewBox="0 0 36 36"><path d="M6 10V6H30V10 M18 6V30 M12 30H24" stroke-width="2.6"/></svg></i><span>Text</span></button>
+  </div>
+  <div class="rotate-tools"><svg class="icon"><use href="#rotate"/></svg>Drag to rotate<span></span>Select a modality<button id="motion" aria-label="Pause animation"><svg viewBox="0 0 24 24" class="icon"><path class="stop" stroke-width="4" d="M8 6V18M16 6V18"/><use class="start" href="#play"/></svg></button></div>
+</section>
+<section class="block" id="translation">
+ <div class="inner">
+  <div class="lab-intro">
+   <p class="kicker">Neural translation</p>
+   <h2>One stimulus, two signals</h2>
+   <p>Drag the maps together, then play the recording. Compare the measured response with a prediction from another modality.</p>
+  </div>
+  <div class="signal-lab" aria-busy="true">
+   <div class="lab-top">
+    <div><h3 id="signal-title">Loading signals…</h3><p id="signal-id">Preparing paired examples</p><button class="text-btn" id="inspect-input" aria-haspopup="dialog"></button></div>
+    <div class="lab-actions"><div class="choices" id="view-choice" role="group" aria-label="Signal display"></div>
+     <button id="reset-view" title="Reset view" aria-label="Reset view"><svg class="icon" viewBox="0 0 24 24"><path d="M3 9a9 9 0 1 1 1 9M3 3v6h6"/></svg></button>
+    </div>
+    <button id="stimulus"><img id="signal-image" alt=""><span></span></button>
+   </div>
+   <div id="surfaces">
+    <figure><figcaption>Recorded target</figcaption><canvas id="recorded" tabindex="0" aria-label="Recorded response. Use arrow keys to rotate."></canvas></figure>
+    <figure><figcaption>Generated target</figcaption><canvas id="generated" tabindex="0" aria-label="Generated response. Use arrow keys to rotate."></canvas></figure>
+   </div>
+   <div class="lab-readouts">
+    <div id="clock"><button id="playback" class="icon-btn" aria-label="Play signal"></button><div><strong id="moment"></strong><small id="moment-label"></small></div></div>
+    <div id="interaction-hint"></div>
+    <div class="legend-scale"><span id="scale-low"></span><i></i><span id="scale-high"></span><small>Preprocessed amplitude</small></div>
+   </div>
+   <input id="scrub" aria-label="Signal sample" type="range" min="0" value="0" step="1" max="200">
+   <div id="routes" class="choices" role="group" aria-label="Select a neural translation"></div>
+   <div class="lab-examples">
+    <div><h3>Hold the stimulus fixed</h3><p id="stimulus-help"></p></div>
+    <div id="examples" role="group" aria-label="Stimulus across directions"></div>
+   </div>
+   <div class="live-values">
+    <label for="channel">Channel</label><select id="channel"></select>
+    <output id="values"></output>
+   </div>
+   <div class="trace">
+    <div class="bar"><span id="axis"></span><div id="legend"></div></div>
+    <div id="plot" tabindex="0" role="group" aria-label="Explore the profile with left and right arrow keys"></div>
+   </div>
+  </div>
+  <div class="study-info"><p id="map-note"></p>
+   <details><summary>How to read these signals</summary>
+   <p>The source and target recordings come from different THINGS experiments with the same stimulus. The model uses the source recording to generate the target signal. All six stimuli are from the in-distribution split. Select any thumbnail to keep that stimulus fixed across all six directions.</p>
+   <p>Default mode changes the example with the direction. Each EEG or MEG example was selected for low error on a fixed channel within the best quarter of cases by full-signal error. For fMRI we chose the lowest-error example in each direction. The other combinations show the saved predictions for those same six stimuli. Across the full dataset, correspondence with individual recorded responses remains weak.</p>
+   <p>The moving maps show preprocessed channel values on a standard head. Dots mark approximate sensor locations. Colors between sensors are interpolated. The maps do not localize activity to cortical areas. Both targets share a symmetric color scale fixed for each modality. Extreme values saturate in color only. The numeric readouts and line plots retain the original values.</p>
+   <p id="geometry-note"></p>
+   </details>
+  </div>
+ </div>
+</section>
+<section class="block" id="method">
+ <div class="inner">
+  <div class="section-intro">
+   <div><p class="kicker">Method</p><h2>Five modalities. <br>One shared space.</h2></div>
+   <p>What happens to visual information as it moves from one kind of brain recording to another? NeuroConflux learns a reversible path for each modality. Combining two paths lets the same model translate in either direction.</p>
+  </div>
+  <div class="method">
+   <div class="route-controls">
+    <div><h3>Choose inputs</h3><div id="sources" aria-label="Source modalities" role="group" class="choices"></div></div>
+    <div><h3>Choose an output</h3><div id="targets" aria-label="Target modality" role="group" class="choices"></div></div>
+    <button id="scheme" class="text-btn"><svg class="icon"><use href="#expand"/></svg>Full architecture</button>
+   </div>
+   <div class="route-schematic">
+    <svg id="route" viewBox="0 0 630 232" role="img"></svg>
+    <p id="route-copy" aria-live="polite"></p>
+   </div>
+  </div>
+  <div class="approach">
+   <div><h3>Learn a neural interface</h3><p>Each brain modality has its own variational autoencoder. It learns to reconstruct a signal while matching visual features from a frozen image encoder.</p></div>
+   <div><h3>Compress the features</h3><p>A lightweight autoencoder combines the reconstruction code and the mean of the semantic tokens in a 768-dimensional vector. Two heads learn to recover the original inputs.</p></div>
+   <div><h3>Compose the flows</h3><p>Each input runs through its flow in reverse. For multiple inputs, the model averages their shared coordinates before running the target flow forward.</p></div>
+  </div>
+ </div>
+</section>
+<section class="block tinted" id="decoding">
+ <div class="inner">
+  <p class="kicker">Image and text decoding</p>
+  <h2>What did the participant see?</h2>
+  <p class="intro">Choose a recording and switch decoding paths. The reconstruction is generated from brain activity. The ranking lists existing images retrieved directly from the source recording.</p>
+  <div class="gallery-board"><div class="bar"><div id="source-choice" aria-label="Recorded modality" role="group" class="tabs"></div><div class="small" id="sample-info" aria-live="polite"></div></div>
+  <div class="inspect-gallery">
+    <div id="seen"></div>
+    <div class="signal-path" aria-hidden="true"><div id="spikes"></div><strong></strong><svg viewBox="0 0 105 13"><path d="M0 6.5H103" stroke="currentColor"/><path d="M103 6.5L95 1V12Z" fill="currentColor"/></svg></div>
+    <div id="rendered"></div>
+    <div id="ranking"></div>
+   </div>
+   <div class="path-select"><span>Reconstruction path</span><div id="path-choice" role="group" aria-label="Reconstruction path" class="choices"></div></div>
+   <div id="recon" class="saved-routes"></div>
+  <div id="samples" role="group" aria-label="Select a stimulus" class="thumbs"></div>
+  <div class="note"><p id="decode-note"></p><button id="compare" aria-expanded="false" aria-controls="baselines" class="text-btn">Compare retrieval methods</button></div>
+  <div id="baselines" hidden></div>
+  </div>
+  <div class="caption-set">
+   <h3>How does the model describe this stimulus?</h3>
+   <div id="descriptions" aria-live="polite"></div>
+   <p class="footnote" id="caption-note"></p>
+  </div>
+ </div>
+ <div class="wall-header inner"><div><h3>More reconstructions</h3><p>The inset shows the reference image. Select a pair to compare both images.</p></div><button class="pill" id="wall-toggle">Pause gallery</button></div>
+ <div class="wall" id="wall" aria-label="Additional saved generations"></div>
+ <div class="inner">
+  <p class="footnote" id="wall-note"></p>
+
+ </div>
+</section>
+<section class="block tinted" id="fusion">
+ <div class="inner">
+  <p class="kicker">Multi-source generation</p>
+  <h2>What does each input contribute?</h2>
+  <p class="intro">Pair a picture with a description of a different scene. Compare how the generated image changes when both inputs travel together, travel separately, or bypass the neural signal.</p>
+  <div id="pairs" class="choices"></div>
+  <div class="fusion-board"><div id="inputs"></div><div id="outputs" class="tiles"></div></div>
+  <p class="footnote">I denotes an image, T a description, and B a generated neural signal. The first two outputs use a single input. Joint fusion averages coordinates before generating a brain signal. Separate fusion generates and re-encodes two signals before averaging. Direct fusion skips the brain step. All outputs in each example use the same sampling seed and an empty diffusion text prompt.</p>
+ </div>
+</section>
+<section class="block" id="results">
+ <div class="inner">
+  <p class="kicker">Results on THINGS</p>
+  <h2>How much information survives?</h2>
+  <p class="intro">Direct decoding starts from a real recording. A round trip starts from an image or caption, generates a brain signal, then decodes that signal back to the original modality.</p>
+  <div class="choices" id="score-modes"></div>
+  <div class="stats">
+   <div><h3 id="metric-name"></h3><div id="bars"></div></div>
+   <div><div id="metric-key"></div><p id="metric-info"></p><p class="footnote" id="metric-scope"></p></div>
+  </div>
+  <p class="finding">A round trip tests how much of the supplied image or text can be recovered. A high score can coexist with a poor match to the recorded brain response.</p>
+  <details><summary>Evaluation protocol and data sources</summary>
+   <p>THINGS links recordings across participants and sessions by the image they saw. The in-distribution (IND) evaluation covers 613 stimuli. The out-of-distribution (OOD) evaluation holds out 20 concepts with ten images each. The native official sets differ by modality. Here we show IND, which also informed model selection.</p>
+   <p>The bars show one archived split-v2 run per task, with the visual checkpoint at epoch 100 and the caption checkpoint at epoch 120. Shikra produced the reference descriptions. The gallery and plots show saved examples from the study. For official MEG examples, each recording is the concept mean, paired with a representative stimulus. Choosing a route illustrates the computation without running the model in your browser.</p>
+   <p>In a separate experiment, the team trained on NSD fMRI with images and captions, and on THINGS EEG with images. The shared image branch connected the two datasets without paired EEG and fMRI recordings.</p>
+  </details>
+ </div>
+</section>
+<section class="block ref" id="resources">
+ <div class="inner">
+  <h2>Resources</h2>
+  <p>Explore the datasets behind the examples and the source code for this interactive project page. All predictions shown here were generated in advance.</p>
+  <div class="resources">
+    <a href="https://github.com/neuroconflux/neuroconflux.github.io" target="_blank" rel="noopener">Website on GitHub</a>
+    <a href="https://things-initiative.org/" target="_blank" rel="noopener">THINGS</a>
+    <a href="https://openneuro.org/datasets/ds004212" target="_blank" rel="noopener">THINGS-MEG</a>
+    <a href="assets/method.png" target="_blank" rel="noopener">Architecture</a>
+  </div>
+ </div>
+</section>
+</main>
+<footer><div class="inner"><a class="brand" href="#overview"><img src="assets/logo.svg" alt="" width="34" height="34">NeuroConflux</a><span>Template surfaces from <a href="https://nilearn.github.io/stable/modules/description/fsaverage5.html" target="_blank" rel="noopener">FreeSurfer fsaverage5 via Nilearn</a></span></div></footer>
+<dialog id="source-map" aria-labelledby="input-title">
+ <div class="bar"><h3 id="input-title"></h3><button class="icon-btn" aria-label="Close input"><svg class="icon"><use href="#close"/></svg></button></div>
+ <p id="input-description"></p>
+ <canvas id="input-heatmap" tabindex="0" aria-label="Raw input display. Use the arrow keys to inspect values."></canvas>
+ <div class="bar"><output id="input-value"></output><span class="input-range"></span></div>
+</dialog>
+<dialog id="pair" aria-labelledby="pair-label"><div class="bar"><h3 id="pair-label"></h3><button class="icon-btn" aria-label="Close comparison"><svg class="icon"><use href="#close"/></svg></button></div><div class="pair-frames"><figure><img alt=""><figcaption>Original stimulus</figcaption></figure><figure><img alt=""><figcaption>Direct reconstruction</figcaption></figure></div></dialog>
+<dialog id="zoom" aria-labelledby="zoom-label"><div class="bar"><h3 id="zoom-label"></h3><button class="icon-btn" aria-label="Close preview"><svg class="icon"><use href="#close"/></svg></button></div><img id="zoom-image" alt=""><a target="_blank" rel="noopener" id="full">Open full resolution</a></dialog>
+</body></html>
