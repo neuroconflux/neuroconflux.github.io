@@ -16,13 +16,13 @@
   <meta name="description" content="Explore how one model translates between EEG, MEG, fMRI, images, and text. Compare reconstructions, inspect neural signals, and experiment with joint image and text inputs.">
   <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
   <link rel="stylesheet" href="assets/fonts.css">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=paths1">
   <link rel="stylesheet" href="showcase.css">
-  <link rel="stylesheet" href="gallery.css">
+  <link rel="stylesheet" href="gallery.css?v=paths1">
   <script defer src="assets/surface.js"></script><script defer src="cortex.js"></script>
-  <script defer src="examples.js"></script><script defer src="study.js"></script><script defer src="signals.js"></script><script defer src="assets/head.js"></script>
+  <script defer src="examples.js?v=paths1"></script><script defer src="study.js"></script><script defer src="signals.js"></script><script defer src="assets/head.js"></script>
   <script defer src="rankings.js"></script>
-  <script defer src="gallery.js"></script><script defer src="app.js"></script>
+  <script defer src="gallery.js?v=paths1"></script><script defer src="app.js?v=paths1"></script>
   <script defer src="measurements.js"></script><script defer src="maps.js"></script><script defer src="lab.js"></script>
 </head>
 <body>
@@ -147,24 +147,38 @@
  <div class="inner">
   <p class="kicker">Image and text decoding</p>
   <h2>What did the participant see?</h2>
-  <p class="intro">Choose a recording and switch decoding paths. The reconstruction is generated from brain activity. The ranking lists existing images retrieved directly from the source recording.</p>
+  <p class="intro">Decode a recording directly or translate it into another brain modality first. Compare the image and caption from each path for the same stimulus.</p>
   <div class="gallery-board"><div class="bar"><div id="source-choice" aria-label="Recorded modality" role="group" class="tabs"></div><div class="small" id="sample-info" aria-live="polite"></div></div>
-  <div class="inspect-gallery">
+  <div class="path-select">
+    <span>Decoding path</span>
+    <div id="path-choice" role="group" aria-label="Image and caption path" class="choices"></div>
+    <button id="all-paths" aria-pressed="false" aria-controls="path-grid">
+     <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="7" height="16" rx="1.5"/><rect x="14" y="4" width="7" height="16" rx="1.5"/></svg>
+     Compare all paths
+    </button>
+  </div>
+  <div class="inspect-gallery" id="single-path">
     <div id="seen"></div>
     <div class="signal-path" aria-hidden="true"><div id="spikes"></div><strong></strong><svg viewBox="0 0 105 13"><path d="M0 6.5H103" stroke="currentColor"/><path d="M103 6.5L95 1V12Z" fill="currentColor"/></svg></div>
     <div id="rendered"></div>
+    <div id="descriptions">
+      <div><p>Reference · Shikra</p><blockquote id="reference-text"></blockquote></div>
+      <div><p id="caption-route"></p><blockquote id="path-caption"></blockquote></div>
+    </div>
     <div id="ranking"></div>
    </div>
-   <div class="path-select"><span>Reconstruction path</span><div id="path-choice" role="group" aria-label="Reconstruction path" class="choices"></div></div>
+   <div id="path-grid" aria-label="Reference and all three decoding paths" role="group" hidden></div>
    <div id="recon" class="saved-routes"></div>
   <div id="samples" role="group" aria-label="Select a stimulus" class="thumbs"></div>
   <div class="note"><p id="decode-note"></p><button id="compare" aria-expanded="false" aria-controls="baselines" class="text-btn">Compare retrieval methods</button></div>
   <div id="baselines" hidden></div>
   </div>
   <div class="caption-set">
-   <h3>How does the model describe this stimulus?</h3>
-   <div id="descriptions" aria-live="polite"></div>
-   <p class="footnote" id="caption-note"></p>
+   <div class="round-trip">
+    <div><h3>Text round trip</h3><span id="cycle-route"></span></div>
+    <blockquote id="cycle-caption"></blockquote>
+   </div>
+   <p class="footnote" id="caption-note">The text round trip starts with the Shikra reference. For cross-brain decoding, the model generates a signal in the second modality and re-encodes it. We pair images (epoch 100) and captions (epoch 120) by stimulus and path. Each run generates its own intermediate signal.</p>
   </div>
  </div>
  <div class="wall-header inner"><div><h3>More reconstructions</h3><p>The inset shows the reference image. Select a pair to compare both images.</p></div><button class="pill" id="wall-toggle">Pause gallery</button></div>

@@ -139,19 +139,14 @@ function tile(path,title,subtitle,label){
  el.onclick=()=>openImage(path,desc);return el;
 }
 
-let sample=EXAMPLES.decoding[0];
+const initialSample=new URLSearchParams(location.search).get('sample');
+let sample=EXAMPLES.decoding.find(item=>item.id===initialSample)||EXAMPLES.decoding[0];
 function decode(){
  const a=sample,m=a.source,examples=EXAMPLES.decoding.filter(d=>d.source===m);
  choices('#source-choice',modes.slice(0,3),[m],name=>{sample=EXAMPLES.decoding.find(o=>o.source===name);decode()});
  $('#sample-info').textContent=a.label+' · '+a.split+' · '+(a.failure?'Generation failure':'Selected example');
- const captions=$('#descriptions');
- $('.caption-set h3').textContent='Captions for '+a.label.toLowerCase()+' · '+a.source;
- captions.replaceChildren();
- for(const [role,phrase] of [['Reference · Shikra',a.reference],['Direct · '+m+' → Text',a.decoded],['Round trip · Text → '+m+' → Text',a.cycleCaption]]){
-  const cell=document.createElement('div'),label=document.createElement('p'),quote=document.createElement('blockquote');
-  label.textContent=role;quote.textContent='“'+phrase+'”';cell.append(label,quote);captions.append(cell);
- }
- $('#caption-note').textContent='The reference describes the original image. Direct decoding uses the recorded '+m+' signal. The round trip starts with the reference and passes through a generated signal.'+((m==='MEG'&&a.split==='Official')?' This official MEG recording averages responses within a concept.':'');
+ $('#cycle-route').textContent='Text → '+m+' → Text';
+ $('#cycle-caption').textContent='“'+a.cycleCaption+'”';
  updateReconstruction(a);
  const caption=a.label+' ('+m+')';
  const focus=$('#samples').contains(document.activeElement);
@@ -164,7 +159,8 @@ function decode(){
    btn.innerHTML='<img loading="lazy" alt="" src="'+item.stimulus+'">';
    btn.onclick=()=>{sample=item;decode()};$('#samples').append(btn);if(focus&&item===sample)btn.focus({preventScroll:true});
  });
- $('#decode-note').textContent=a.failure?'The gallery match is correct, but generation changes the object. Retrieval and reconstruction measure different capabilities.':'These examples were selected for a correct gallery match. The last two thumbnails for each modality show generation failures.';
+ $('#decode-note').textContent=(a.failure?'Retrieval found the reference, but direct generation changed the object.':'Examples were selected for correct direct retrieval. The last two per modality show generation failures.')+
+   (m==='MEG'&&a.split==='Official'?' The image represents the concept averaged across MEG recordings.':'');
  $('#baselines').replaceChildren();
  if(!$('#baselines').hidden){
   const grid=document.createElement('div');grid.className='tiles';

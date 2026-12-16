@@ -3,17 +3,17 @@
   const get = id => document.getElementById(id);
   const accents = {EEG:'#2867ce',MEG:'#037e82',fMRI:'#6c4ac9'};
   const representative = item => item.source === 'MEG' && item.split === 'Official';
-  let pathIndex = 0;
+  let compareAll = new URLSearchParams(location.search).get('view') === 'compare';
+  let pathIndex = 0, lastSource;
 
-  // Switching the rendering path only affects generation. The ranked list always
-  // uses the direct prediction for the recorded source, before image generation.
+  // Retrieval is conditional on the original recording, independent of the selected path.
   function showRanking(item) {
     const {size,top} = NC_RANKS[item.id];
     const ranking = get('ranking');
     const heading = document.createElement('h3');
     heading.innerHTML = 'First among <strong>'+size+' images</strong>';
     const metric = document.createElement('p');
-    metric.textContent = item.source + ' retrieval · CLIP cosine similarity';
+    metric.textContent = 'Direct '+item.source+' retrieval · CLIP cosine';
     const list = document.createElement('ol');
     top.forEach((result, i) => {
       const row = document.createElement('li');
@@ -44,23 +44,55 @@
       reference ? 'Concept mean · '+item.label : item.label, source);
     get('seen').replaceChildren(seen);
     board.querySelector('.signal-path strong').textContent = source;
-    const path = get('path-choice');
-    path.replaceChildren();
-    const images = [item.direct, ...item.cross];
-    const names = ['Direct', ...item.targets.map(m => 'Via '+m)];
-    function render() {
-      const route = [source, item.targets[pathIndex-1], 'Image'].filter(Boolean).join(' → ');
-      get('rendered').replaceChildren(tile(images[pathIndex], 'Reconstruction', route, item.label));
-      get('recon').textContent = item.label+' · '+route;
-      [...path.children].forEach((el,i) => el.setAttribute('aria-pressed',i === pathIndex));
+    const path = get('path-choice'), all = get('all-paths');
+    const grid = get('path-grid');
+    if (source !== lastSource) pathIndex = 0;
+    lastSource = source;
+    // A named intermediate ties an image to its caption even when a new
+    // stimulus has different modalities in the two "via" positions.
+    const options = [{name:'Direct',chain:source,src:item.direct,caption:item.decoded},
+      ...item.targets.map((mid,i)=>({
+        name:'Via '+mid,chain:source+' → '+mid,src:item.cross[i],caption:item.crossCaptions[mid]
+      }))];
+    const quote = text => '“'+text+'”';
+    function column(src,name,route,text) {
+      const col = document.createElement('div');
+      const caption = document.createElement('blockquote');
+      caption.textContent=quote(text);
+      col.append(tile(src,name,route,item.label),caption);
+      return col;
     }
-    names.forEach((name,i) => {
+    function render() {
+      const selected=options[pathIndex];
+      get('single-path').hidden=compareAll;
+      grid.hidden=!compareAll;
+      all.setAttribute('aria-pressed',compareAll);
+      [...path.children].forEach((el,i) => el.setAttribute('aria-pressed',!compareAll && i===pathIndex));
+      if(compareAll) {
+        grid.replaceChildren(
+          column(item.stimulus,reference?'Concept reference':'Seen image','Shikra reference',item.reference),
+          ...options.map(o=>column(o.src,o.name,o.chain+' → Image & Text',o.caption))
+        );
+        get('recon').textContent=item.label+' · all three decoding paths';
+      } else {
+        const imageRoute=selected.chain+' → Image', textRoute=selected.chain+' → Text';
+        get('rendered').replaceChildren(tile(selected.src,'Reconstruction',imageRoute,item.label));
+        get('reference-text').textContent=quote(item.reference);
+        get('caption-route').textContent=textRoute;
+        get('path-caption').textContent=quote(selected.caption);
+        get('recon').textContent=item.label+' · '+textRoute+' · '+selected.caption;
+      }
+    }
+    path.replaceChildren();
+    options.forEach((o,i) => {
       const b = document.createElement('button');
       b.type='button';
-      b.innerHTML='<img loading="lazy" decoding="async" alt="" src="'+images[i]+'"><span>'+name+'</span>';
-      b.onclick = () => {pathIndex=i; render()};
+      b.setAttribute('aria-controls','single-path');
+      b.innerHTML='<img loading="lazy" decoding="async" alt="" src="'+o.src+'"><span>'+o.name+'</span>';
+      b.onclick = () => {pathIndex=i; compareAll=false; render()};
       path.append(b);
     });
+    all.onclick=()=>{compareAll=!compareAll;render()};
     render();
     showRanking(item);
   };

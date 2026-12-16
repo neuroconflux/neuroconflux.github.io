@@ -6,7 +6,7 @@
 
 - **Translation** compares predictions to recordings for six stimuli and six directions. Choose a thumbnail to lock the stimulus or choose Default for the selected example in each direction.
 - **Method** illustrates single and multi-source paths through shared coordinates.
-- **Decoding** shows image retrieval, direct reconstruction, generation via another neural modality and generated captions.
+- **Decoding** pairs images and captions for each stimulus. Select Direct, either intermediate modality or [Compare all paths](https://neuroconflux.github.io/?sample=fmri-granola&view=compare#decoding). Images and text use separate runs. The ranked list always uses direct retrieval.
 - **Fusion** compares individual and joint image and text inputs.
 - **Results** explains the evaluation protocols for the displayed measurements.
 

@@ -24,7 +24,11 @@ window.EXAMPLES={
       "stimulusID": "mistletoe_10s.jpg",
       "reference": "A green and red hanging decoration on a wooden ceiling.",
       "decoded": "A candle stand with Christmas tree branches.",
-      "cycleCaption": "A green rope and heart hanging from a tie."
+      "cycleCaption": "A green rope and heart hanging from a tie.",
+      "crossCaptions": {
+        "MEG": "A circus carousel and fireworks in front of a rainbow.",
+        "fMRI": "A chandelier decorated with trees and smoke on a patio."
+      }
     },
     {
       "id": "eeg-jelly-bean",
@@ -50,7 +54,11 @@ window.EXAMPLES={
       "stimulusID": "jelly_bean_06s.jpg",
       "reference": "A variety of candy with different colors and types.",
       "decoded": "A pile of candy canes with many different colors.",
-      "cycleCaption": "A pile of colorful candy pops with a green wrapper."
+      "cycleCaption": "A pile of colorful candy pops with a green wrapper.",
+      "crossCaptions": {
+        "MEG": "A pile of various colored candy candies in glass.",
+        "fMRI": "A pile of colorful elections are piled up."
+      }
     },
     {
       "id": "eeg-cart",
@@ -76,7 +84,11 @@ window.EXAMPLES={
       "stimulusID": "cart_09s.jpg",
       "reference": "A large wooden wagon sitting on top of a green field.",
       "decoded": "A child sitting in a stationary garden cart wheel.",
-      "cycleCaption": "A brown wooden wagon sitting on top of some tall."
+      "cycleCaption": "A brown wooden wagon sitting on top of some tall.",
+      "crossCaptions": {
+        "MEG": "A wheelbarrow filled with gravel sitting on a tire.",
+        "fMRI": "A yellow wicker wagon sitting on a graveled background."
+      }
     },
     {
       "id": "meg-fern",
@@ -102,7 +114,11 @@ window.EXAMPLES={
       "stimulusID": "fern_09n.jpg",
       "reference": "A lush green forest filled with lots of ferns.",
       "decoded": "A yellow field with a white cloud in the background.",
-      "cycleCaption": "A tree with large branches in the green forest."
+      "cycleCaption": "A tree with large branches in the green forest.",
+      "crossCaptions": {
+        "EEG": "A green plant tree in a pot with measurements.",
+        "fMRI": "A large tree with lots of leaves growing in the middle."
+      }
     },
     {
       "id": "meg-cart",
@@ -128,7 +144,11 @@ window.EXAMPLES={
       "stimulusID": "cart_01b.jpg",
       "reference": "A cart with a ramp sits in a shaded wooded area.",
       "decoded": "A wheel rider riding on a bike on a street.",
-      "cycleCaption": "A tree next to a forest with green trees."
+      "cycleCaption": "A tree next to a forest with green trees.",
+      "crossCaptions": {
+        "EEG": "A child with bucket rides on a stationary blue carriage.",
+        "fMRI": "A wooden wagon with buttons on it sitting in the gravel."
+      }
     },
     {
       "id": "meg-steak",
@@ -154,7 +174,11 @@ window.EXAMPLES={
       "stimulusID": "steak_03s.jpg",
       "reference": "Two pieces of steak on a cutting board next to some seasoning.",
       "decoded": "A plate topped with cooked bowls and napkins",
-      "cycleCaption": "A sliced piece of hamburger on a plate with meat"
+      "cycleCaption": "A sliced piece of hamburger on a plate with meat",
+      "crossCaptions": {
+        "EEG": "A bowl of chocolate chip cookies sitting on top.",
+        "fMRI": "A patriotic plate with pepperoni and white food."
+      }
     },
     {
       "id": "fmri-granola",
@@ -180,7 +204,11 @@ window.EXAMPLES={
       "stimulusID": "granola_01b.jpg",
       "reference": "A closeup of a yellow material on the ground.",
       "decoded": "A pile of brown and white beans with some sphere.",
-      "cycleCaption": "A close up of a glove with a brown surface."
+      "cycleCaption": "A close up of a glove with a brown surface.",
+      "crossCaptions": {
+        "EEG": "A bowl of granola with nuts on top of white background.",
+        "MEG": "A pile of brown grains is shown on the white background."
+      }
     },
     {
       "id": "fmri-lasagna",
@@ -206,7 +234,11 @@ window.EXAMPLES={
       "stimulusID": "lasagna_13s.jpg",
       "reference": "A white plate topped with a layered lasagna.",
       "decoded": "A plate with pizza casserole and sauce.",
-      "cycleCaption": "A plate with pizza and a tortilla on top."
+      "cycleCaption": "A plate with pizza and a tortilla on top.",
+      "crossCaptions": {
+        "EEG": "A plate with nachos, tortillas and strawberry on top.",
+        "MEG": "A bowl of stew with mashed potatoes and broccoli."
+      }
     },
     {
       "id": "fmri-axe",
@@ -232,7 +264,11 @@ window.EXAMPLES={
       "stimulusID": "axe_14n.jpg",
       "reference": "A red and blue axe stuck in the snow.",
       "decoded": "A pair of spoons with a handle sitting on the ground.",
-      "cycleCaption": "A pair of skis dragging a small yellow stick next to a shoreline."
+      "cycleCaption": "A pair of skis dragging a small yellow stick next to a shoreline.",
+      "crossCaptions": {
+        "EEG": "A person with a scissors attachment using a hand.",
+        "MEG": "A rusted black and wooden blade on the ground."
+      }
     },
     {
       "id": "eeg-praying-mantis",
@@ -258,7 +294,11 @@ window.EXAMPLES={
       "stimulusID": "praying_mantis_01b.jpg",
       "reference": "A green mantis sparsely sitting on a bamboo surface.",
       "decoded": "A tortoise squatting on the ground near a field.",
-      "cycleCaption": "A white sponge sitting on top of blue."
+      "cycleCaption": "A white sponge sitting on top of blue.",
+      "crossCaptions": {
+        "MEG": "A small squirrel sits on a tree branch.",
+        "fMRI": "A group of black wasps crawling on a medium sized rock."
+      }
     },
     {
       "id": "eeg-lion",
@@ -284,7 +324,11 @@ window.EXAMPLES={
       "stimulusID": "lion_10s.jpg",
       "reference": "A group of lions laying down in the grass.",
       "decoded": "A flooded fish carrying the zipper of the knife.",
-      "cycleCaption": "A cheetah is laying in the field of grass."
+      "cycleCaption": "A cheetah is laying in the field of grass.",
+      "crossCaptions": {
+        "MEG": "A pile of plates and crackers on a spoon.",
+        "fMRI": "A platter of lobster webbles filled with blackberries."
+      }
     },
     {
       "id": "meg-artichoke",
@@ -310,7 +354,11 @@ window.EXAMPLES={
       "stimulusID": "artichoke_10s.jpg",
       "reference": "Several ripe green artichokes in a box.",
       "decoded": "A dull old painting with a sound and place on it.",
-      "cycleCaption": "A large amount of broccoli and greens on a cutting board."
+      "cycleCaption": "A large amount of broccoli and greens on a cutting board.",
+      "crossCaptions": {
+        "EEG": "A pile of brass mirrors with a sitting cap.",
+        "fMRI": "A banquet display with lots of pictures on it."
+      }
     },
     {
       "id": "meg-cobra",
@@ -336,7 +384,11 @@ window.EXAMPLES={
       "stimulusID": "cobra_01b.jpg",
       "reference": "A snake that is laying on the ground.",
       "decoded": "A snake is curled up on the grass.",
-      "cycleCaption": "A snake curled up along a rock."
+      "cycleCaption": "A snake curled up along a rock.",
+      "crossCaptions": {
+        "EEG": "A squirrel is that is walking in the sand.",
+        "fMRI": "A yellow crocuses laying on a slab of dirt."
+      }
     },
     {
       "id": "fmri-chocolate",
@@ -362,7 +414,11 @@ window.EXAMPLES={
       "stimulusID": "chocolate_05s.jpg",
       "reference": "A stack of chocolate bars on top of a table.",
       "decoded": "A bunch of pecans on a blue table cloth.",
-      "cycleCaption": "A chocolate cake is sitting on top of several white chocolate."
+      "cycleCaption": "A chocolate cake is sitting on top of several white chocolate.",
+      "crossCaptions": {
+        "EEG": "A group of wooden butternuts with an index tag.",
+        "MEG": "A pile of green beans on top of nuts."
+      }
     },
     {
       "id": "fmri-lion",
@@ -388,7 +444,11 @@ window.EXAMPLES={
       "stimulusID": "lion_10s.jpg",
       "reference": "A group of lions laying down in the grass.",
       "decoded": "Two lionfishs are swimming in an open field with other animals.",
-      "cycleCaption": "A large lion cub standing on a hillside."
+      "cycleCaption": "A large lion cub standing on a hillside.",
+      "crossCaptions": {
+        "EEG": "A dolphin walking in snow with waves around it.",
+        "MEG": "A large large field with animals walking in."
+      }
     }
   ],
   "fusion": [

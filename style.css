@@ -259,21 +259,10 @@ body:has(dialog[open]){overflow:hidden}
 #releases p{font-size:.875rem}
 @media(min-width:1440px){.hero{padding-top:55px}.universe{margin-top:11px}}
 
-.caption-set{margin-top:42px}
-#descriptions{display:grid;grid-template-columns:repeat(3,1fr);gap:3%;margin:24px 0}
-#descriptions>div{border-left:3px solid #999fba;padding:0 12px 0 18px}
-#descriptions>div:nth-child(2){border-color:#5252eb}
-#descriptions>div:nth-child(3){border-color:#1aa89f}
-#descriptions p{font-size:.875rem;font-weight:650;color:#4a526e;margin:0 0 7px}
-#descriptions blockquote{font-size:1.09rem;line-height:1.45;letter-spacing:-.018em}
 .finding{font-weight:550;letter-spacing:-.02em;color:#3e4660;margin:20px auto 28px}
 .bar-set span{left:calc(100% + 15px)}
 #route{font-size:1rem}
 @media(max-width:750px){
- #descriptions{grid-template-columns:1fr;gap:22px}
- #descriptions>div{padding-left:12px}
- #descriptions p{margin-bottom:4px}
- #descriptions blockquote{font-size:1rem}
  .bar-set span{left:calc(100% + 8px)}
 }
 @media(max-width:620px){
